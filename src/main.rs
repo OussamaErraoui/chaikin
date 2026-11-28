@@ -4,7 +4,6 @@ mod points;
 mod input;
 mod rendere;
 
-use macroquad::prelude::*;
 use points::Point;
 
 fn window_conf() -> Conf {
@@ -17,6 +16,7 @@ async fn main() {
     loop {
         // clear_background(BLACK);
         input::input_handling(&mut points);
+        rendere::draw_lines(&points);
         rendere::draw_points(&points);
         draw_text("Click to place points", 16.0, 24.0, 22.0,WHITE);
         next_frame().await;

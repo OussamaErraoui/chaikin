@@ -8,3 +8,11 @@ pub fn draw_points(points: &[Point]){
         draw_circle(p.x,p.y,3.0,DUSTY);
     }
 }
+
+pub fn draw_lines(points: &[Point]){
+    for p in points.windows(2){
+        let fstp=&p[0];
+        let snd=&p[1];
+        draw_line(fstp.x, fstp.y, snd.x, snd.y, 0.2, DUSTY);
+    }
+}
