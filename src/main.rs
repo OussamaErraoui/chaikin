@@ -2,6 +2,7 @@ use macroquad::prelude::*;
 
 mod points;
 mod input;
+mod rendere;
 
 use macroquad::prelude::*;
 use points::Point;
@@ -15,8 +16,9 @@ async fn main() {
     let mut points: Vec<Point>= Vec::new();
     loop {
         // clear_background(BLACK);
-        draw_text("Click to place points", 16.0, 24.0, 22.0,WHITE);
         input::input_handling(&mut points);
+        rendere::draw_points(&points);
+        draw_text("Click to place points", 16.0, 24.0, 22.0,WHITE);
         next_frame().await;
     }
 }
