@@ -1,14 +1,24 @@
 use macroquad::prelude::*;
 
+mod points;
+mod input;
+
+use macroquad::prelude::*;
+use points::Point;
+
 fn window_conf() -> Conf {
-    Conf { window_title: "Chaikin".to_string(), window_width: 900, window_height: 600, ..Default::default() }
+    Conf { window_title: "Chaikin by OKM :>".to_string(), window_width: 900, window_height: 600, ..Default::default() }
 }
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    let mut points: Vec<Point>= Vec::new();
     loop {
-        clear_background(BLACK);
-        draw_text("Click to place points", 16.0, 24.0, 22.0, WHITE);
+        // clear_background(BLACK);
+        draw_text("Click to place points", 16.0, 24.0, 22.0,WHITE);
+        input::input_handling(&mut points);
         next_frame().await;
     }
 }
+
+// #D58A94 (plz dn't remove it, i didn't put it here by mistake :>)
