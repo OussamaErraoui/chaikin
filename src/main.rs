@@ -12,12 +12,23 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
+
+//haradcode part, m gonna remove it later, i just test the curving render here :>
+// let cp = vec![
+//     Point { x: 100.0, y: 300.0 },
+//     Point { x: 250.0, y: 100.0 },
+//     Point { x: 450.0, y: 400.0 },
+//     Point { x: 700.0, y: 200.0 },
+// ];
+
     let mut points: Vec<Point>= Vec::new();
     loop {
+
         // clear_background(BLACK);
         input::input_handling(&mut points);
         rendere::draw_lines(&points);
         rendere::draw_points(&points);
+        // rendere::draw_curve(&cp);
         draw_text("Click to place points", 16.0, 24.0, 22.0,WHITE);
         next_frame().await;
     }
