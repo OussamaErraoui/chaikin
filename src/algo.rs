@@ -40,3 +40,6 @@ pub fn generate_steps(points: &[Point], iterations: usize) -> Vec<Vec<Point>> {
     steps
 }
 
+#[cfg(test)]
+mod tests;
+
