@@ -28,7 +28,7 @@ async fn main() {
             rendere::draw_lines(animator.current_frame());
             rendere::draw_points(&points);
         } else {
-            rendere::draw_lines(&points);
+            // rendere::draw_lines(&points);
             rendere::draw_points(&points);
         }
         draw_text("Click to place points | Enter to Animate | R to Reset", 16.0, 24.0, 22.0, WHITE);
