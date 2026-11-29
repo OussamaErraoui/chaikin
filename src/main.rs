@@ -19,6 +19,7 @@ async fn main() {
     let mut points: Vec<Point>= Vec::new();
     let mut animator = Animator::new();
     loop {
+        clear_background(BLACK);
         let dt = get_frame_time();
         animator.update(dt);
         if !animator.active {
@@ -28,7 +29,6 @@ async fn main() {
             rendere::draw_lines(animator.current_frame());
             rendere::draw_points(&points);
         } else {
-            // rendere::draw_lines(&points);
             rendere::draw_points(&points);
         }
         draw_text("Click to place points | Enter to Animate | R to Reset", 16.0, 24.0, 22.0, WHITE);
@@ -48,5 +48,3 @@ async fn main() {
         next_frame().await;
     }
 }
-
-// #D58A94 (plz dn't remove it, i didn't put it here by mistake :>)

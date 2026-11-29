@@ -16,11 +16,3 @@ pub fn draw_lines(points: &[Point]){
         draw_line(fstp.x, fstp.y, snd.x, snd.y, 2.2, DUSTY);
     }
 }
-
-// pub fn draw_curve(points: &[Point]){
-//     for p in points.windows(2){
-//         let fstp=&p[0];
-//         let snd=&p[1];
-//         draw_line(fstp.x, fstp.y, snd.x, snd.y, 2.0, RED);
-//     }
-// }
