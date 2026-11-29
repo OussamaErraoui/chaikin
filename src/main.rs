@@ -30,6 +30,16 @@ async fn main() {
         rendere::draw_points(&points);
         // rendere::draw_curve(&cp);
         draw_text("Click to place points", 16.0, 24.0, 22.0,WHITE);
+        draw_text(&format!("points counter:) -> :{}",points.len()), 16.0, 50.0, 22.0, WHITE);
+        if is_key_pressed(KeyCode::Escape){
+            break;
+        }
+
+        //this part is gonna be 4 animation;
+        //guys, now had lpart when u click enter u're gonna get a msg in the terminal which is bellow,
+        if is_key_pressed(KeyCode::Enter) && !points.is_empty() {
+            println!("animation udkshi");
+        }
         next_frame().await;
     }
 }
