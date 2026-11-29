@@ -11,7 +11,7 @@ use animation::Animator;
 
 
 fn window_conf() -> Conf {
-    Conf { window_title: "Chaikin by OKM :>".to_string(), window_width: 900, window_height: 600, ..Default::default() }
+    Conf { window_title: "Chaikin by OKM :>".to_string(), window_width: 900, window_height: 600,sample_count: 4,..Default::default() }
 }
 
 #[macroquad::main(window_conf)]

@@ -7,24 +7,30 @@ fn copy_points(points: &[Point]) -> Vec<Point> {
 }
 
 pub fn chaikin(points: &[Point]) -> Vec<Point> {
-    if points.len() < 3 {
+    let n = points.len();
+    if n < 3 {
         return copy_points(points);
     }
 
-    let mut result = vec![Point { x: points[0].x, y: points[0].y }];
+    let mut result = Vec::with_capacity(2 * n - 2);
+    result.push(Point { x: points[0].x, y: points[0].y });
 
-    for pair in points.windows(2) {
-        result.push(Point {
-            x: (1.0 - CUT) * pair[0].x + CUT * pair[1].x,
-            y: (1.0 - CUT) * pair[0].y + CUT * pair[1].y,
-        });
-        result.push(Point {
-            x: CUT * pair[0].x + (1.0 - CUT) * pair[1].x,
-            y: CUT * pair[0].y + (1.0 - CUT) * pair[1].y,
-        });
+    for (i, pair) in points.windows(2).enumerate() {
+        if i != 0 {
+            result.push(Point {
+                x: (1.0 - CUT) * pair[0].x + CUT * pair[1].x,
+                y: (1.0 - CUT) * pair[0].y + CUT * pair[1].y,
+            });
+        }
+        if i != n - 2 {
+            result.push(Point {
+                x: CUT * pair[0].x + (1.0 - CUT) * pair[1].x,
+                y: CUT * pair[0].y + (1.0 - CUT) * pair[1].y,
+            });
+        }
     }
 
-    let last = &points[points.len() - 1];
+    let last = &points[n - 1];
     result.push(Point { x: last.x, y: last.y });
     result
 }

@@ -24,8 +24,8 @@ fn two_points_stay_a_straight_line() {
 fn quarter_and_three_quarter_points() {
     let result = chaikin(&[p(0.0, 0.0), p(8.0, 4.0), p(12.0, 12.0)]);
     assert_eq!(result, vec![
-        p(0.0, 0.0), p(2.0, 1.0), p(6.0, 3.0),
-        p(9.0, 6.0), p(11.0, 10.0), p(12.0, 12.0),
+        p(0.0, 0.0), p(6.0, 3.0),
+        p(9.0, 6.0), p(12.0, 12.0),
     ]);
 }
 
@@ -33,7 +33,7 @@ fn quarter_and_three_quarter_points() {
 fn point_count_keeps_endpoints() {
     for n in 3..6 {
         let points: Vec<Point> = (0..n).map(|i| p(i as f32, 0.0)).collect();
-        assert_eq!(chaikin(&points).len(), 2 * n);
+        assert_eq!(chaikin(&points).len(), 2 * n-2);
     }
 }
 
