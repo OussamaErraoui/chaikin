@@ -41,7 +41,7 @@ async fn main() {
             animator.stop();
             points.clear();
         }
-        if is_key_pressed(KeyCode::Enter) && points.len() >= 3 {
+        if is_key_pressed(KeyCode::Enter) && points.len() >= 2 {
             animator.start(&points);
         }
 
